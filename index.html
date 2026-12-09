@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atul Fulare — Flutter Developer</title>
+  <meta name="description" content="Atul Fulare is a Mumbai-based Flutter Developer with 2+ years building and shipping cross-platform Android & iOS apps live on the Google Play Store and Apple App Store." />
+  <meta name="author" content="Atul Fulare" />
+  <meta name="theme-color" content="#08070f" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atul Fulare — Flutter Developer" />
+  <meta property="og:description" content="Flutter Developer building fast, reliable Android & iOS apps. 2+ years shipping cross-platform apps on Google Play and the App Store, including a B2B pharma marketplace with 50K+ downloads and a 4.0★ rating." />
+  <meta property="og:site_name" content="Atul Fulare" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Atul Fulare — Flutter Developer" />
+  <meta name="twitter:description" content="Flutter Developer building fast, reliable Android & iOS apps." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302569B'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3EAP%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Apply saved theme before paint to avoid a flash. Dark is the default.
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+    // Remove a missing screenshot; if a card has none left, show its designed mockup.
+    function shotFail(img) {
+      var media = img.closest(".project-media");
+      img.remove();
+      if (media && !media.querySelector(".shots img")) media.classList.add("no-img");
+    }
+    (function () {
+    })();
+  </script>
+
+  <style>
+    :root {
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --radius: 14px;
+      --maxw: 1120px;
+      --nav-h: 64px;
+      --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --grad-btn: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+    }
+    [data-theme="dark"] {
+      --bg: #08070f;
+      --bg-alt: #0d0b18;
+      --surface: #13111f;
+      --surface-2: #1b1830;
+      --border: #2a2645;
+      --text: #eceaf6;
+      --muted: #a9a6c2;
+      --accent: #a78bfa;
+      --accent-2: #22d3ee;
+      --on-accent: #12082a;
+      --grad-text: linear-gradient(90deg, #c4b5fd 0%, #a78bfa 35%, #22d3ee 100%);
+      --chip-bg: rgba(167, 139, 250, 0.08);
+      --chip-border: rgba(167, 139, 250, 0.26);
+      --glow-a: rgba(139, 92, 246, 0.22);
+      --glow-b: rgba(34, 211, 238, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(8, 7, 15, 0.72);
+      color-scheme: dark;
+    }
+    [data-theme="light"] {
+      --bg: #faf9ff;
+      --bg-alt: #f3f1fc;
+      --surface: #ffffff;
+      --surface-2: #f5f3ff;
+      --border: #e4e0f5;
+      --text: #15122b;
+      --muted: #514c6e;
+      --accent: #6d28d9;
+      --accent-2: #0e7490;
+      --on-accent: #ffffff;
+      --grad-text: linear-gradient(90deg, #6d28d9 0%, #7c3aed 40%, #0e7490 100%);
+      --chip-bg: rgba(109, 40, 217, 0.06);
+      --chip-border: rgba(109, 40, 217, 0.2);
+      --glow-a: rgba(139, 92, 246, 0.16);
+      --glow-b: rgba(34, 211, 238, 0.12);
+      --shadow: 0 10px 30px rgba(21, 18, 43, 0.08);
+      --nav-bg: rgba(250, 249, 255, 0.8);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -48px; z-index: 100;
+      background: var(--accent); color: var(--on-accent);
+      padding: 10px 16px; border-radius: 8px; font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    section { padding: 88px 0; }
+    section.alt { background: var(--bg-alt); }
+    .section-head { margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(28px, 4vw, 38px); font-weight: 800; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .brand { font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a {
+      display: block; padding: 8px 12px; border-radius: 8px;
+      color: var(--muted); font-weight: 500; font-size: 15px;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: border-color .2s, transform .2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); text-decoration: none; }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .theme-toggle .sun { display: none; }
+    [data-theme="light"] .theme-toggle .sun { display: block; }
+    [data-theme="light"] .theme-toggle .moon { display: none; }
+    .menu-toggle { display: none; }
+
+    @media (max-width: 820px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+        padding: 8px 12px 16px; display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 12px; font-size: 16px; }
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 15px; font-family: inherit;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform .2s ease, background-color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-primary { background: var(--grad-btn); color: #fff; }
+    .btn-primary:hover { box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 88px; position: relative; overflow: hidden; min-height: min(88vh, 780px); display: flex; align-items: center; }
+    .hero > .container { z-index: 1; }
+    .hero::before {
+      content: ""; position: absolute; top: -25%; right: -15%; width: 900px; height: 900px; max-width: 140vw; max-height: 140vw;
+      background: radial-gradient(closest-side at 45% 45%, var(--glow-a), transparent), radial-gradient(closest-side at 60% 65%, var(--glow-b), transparent);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; }
+    .hero-intro { font-size: 17px; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
+    .hero-intro strong { color: var(--text); }
+    .hero-loc { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 15px; }
+    .hero-loc svg { width: 16px; height: 16px; }
+    .hero h1 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; max-width: 17ch; }
+    .hero h1 .hl { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (forced-colors: active) { .hero h1 .hl { color: CanvasText; background: none; } }
+    .hero-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+      opacity: 0; transition: opacity 1.4s ease;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.6) 35%, #000 60%);
+              mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.6) 35%, #000 60%);
+    }
+    .hero-canvas.ready { opacity: 1; }
+    @media (max-width: 820px) {
+      .hero-canvas { -webkit-mask-image: none; mask-image: none; }
+      .hero-canvas.ready { opacity: .75; }
+    }
+    .hero-sub { margin-top: 22px; font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 62ch; }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
+    .hero-social { display: flex; gap: 8px; }
+    .hero-social .icon-btn { width: 46px; height: 46px; }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    .about-text p { font-size: 17px; color: var(--muted); }
+    .about-text p + p { margin-top: 16px; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+    .about-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .about-card dl { margin: 0; display: grid; gap: 16px; }
+    .about-card dt { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+    .about-card dd { margin: 2px 0 0; font-weight: 600; word-break: break-word; }
+    @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* ---------- Skills ---------- */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .skill-group {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .skill-group h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .chip {
+      font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+      background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--text);
+    }
+    @media (max-width: 820px) { .skills-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Projects ---------- */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .project {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: transform .25s ease, border-color .25s, box-shadow .25s;
+    }
+    .project:hover { transform: translateY(-3px); border-color: var(--chip-border); box-shadow: var(--shadow); }
+    .project-media {
+      position: relative; height: 340px;
+      background:
+        radial-gradient(circle at 30% 20%, var(--glow-a), transparent 55%),
+        radial-gradient(circle at 80% 90%, var(--glow-b), transparent 50%),
+        linear-gradient(160deg, var(--surface-2), var(--bg-alt));
+      display: flex; align-items: flex-end; justify-content: center;
+      border-bottom: 1px solid var(--border); overflow: hidden;
+    }
+    /* Up to two phone screenshots per card: images/<name>.png and images/<name>-2.png */
+    .shots {
+      height: 92%; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 18px;
+      padding: 0 16px;
+    }
+    .shots img {
+      height: 100%; width: auto; max-width: calc(50% - 9px); aspect-ratio: 9 / 19.5;
+      object-fit: cover; object-position: top;
+      border: 5px solid #05050b; border-bottom: 0; border-radius: 24px 24px 0 0;
+      background: #05050b; box-shadow: 0 -6px 30px rgba(0,0,0,0.35);
+      transition: transform .35s ease;
+    }
+    .shots img:nth-child(2) { height: 88%; }
+    .shots img:only-child { height: 100%; max-width: 70%; }
+    .project:hover .shots img:first-child:not(:only-child) { transform: translateY(-6px) rotate(-2deg); }
+    .project:hover .shots img:nth-child(2) { transform: translateY(-4px) rotate(2deg); }
+    .project:hover .shots img:only-child { transform: translateY(-6px); }
+    /* Designed phone mockup shown until a real screenshot is added */
+    .phone-mock {
+      --h: 200;
+      width: 186px; height: 90%; display: flex; flex-direction: column; align-items: center;
+      padding: 28px 14px 0; border-radius: 30px 30px 0 0; position: relative;
+      border: 6px solid #05080f; border-bottom: 0;
+      background: linear-gradient(170deg, hsl(var(--h) 65% 22%), #0c0a18 70%);
+      box-shadow: 0 -6px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+      color: #e7edf6; text-align: center;
+      transition: transform .35s ease;
+    }
+    .project:hover .phone-mock { transform: translateY(-6px); }
+    .pm-notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 54px; height: 14px; border-radius: 10px; background: #05080f; }
+    .pm-icon {
+      width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+      font-weight: 800; font-size: 20px; color: #fff;
+      background: linear-gradient(135deg, hsl(var(--h) 90% 58%), hsl(calc(var(--h) + 30) 80% 40%));
+      box-shadow: 0 6px 16px hsl(var(--h) 90% 40% / .45);
+    }
+    .pm-name { margin-top: 10px; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+    .pm-sub { font-size: 10.5px; color: #a3b1c6; margin-bottom: 12px; }
+    .pm-row {
+      width: 100%; display: flex; align-items: center; gap: 8px; text-align: left;
+      font-size: 10.5px; font-weight: 500; padding: 7px 9px; margin-bottom: 6px;
+      border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.07);
+    }
+    .pm-row i { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; background: hsl(var(--h) 90% 60%); }
+    .pm-stat {
+      margin-top: 6px; font-size: 10px; font-weight: 700; padding: 5px 10px; white-space: nowrap; border-radius: 999px;
+      color: hsl(var(--h) 95% 75%); background: hsl(var(--h) 90% 50% / .14); border: 1px solid hsl(var(--h) 90% 60% / .3);
+    }
+    .project-media .shots + .phone-mock { display: none; }
+    .project-media.no-img .shots { display: none; }
+    .project-media.no-img .phone-mock { display: flex; }
+
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .project h3 { font-size: 20px; font-weight: 700; }
+    .badge {
+      flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--chip-border); color: var(--accent); background: var(--chip-bg); white-space: nowrap;
+    }
+    .project-desc { color: var(--muted); margin-bottom: 14px; }
+    .project ul.points { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
+    .project ul.points li { position: relative; padding-left: 20px; font-size: 15px; }
+    .project ul.points li::before {
+      content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px;
+      background: var(--accent); transform: rotate(45deg);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 20px; }
+    .tag {
+      font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .stores { margin-top: auto; display: grid; gap: 12px; }
+    .store-group-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+    .store-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 46px; padding: 6px 14px 6px 12px; border-radius: 10px;
+      background: #000; color: #fff; border: 1px solid #3a3a3a;
+      transition: transform .2s, border-color .2s;
+    }
+    [data-theme="light"] .store-btn { border-color: #000; }
+    .store-btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--accent); }
+    .store-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .store-btn .lines { display: flex; flex-direction: column; line-height: 1.1; }
+    .store-btn .small { font-size: 10px; letter-spacing: .02em; text-transform: uppercase; opacity: .9; }
+    .store-btn .big { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .badges:empty { display: none; }
+    .project-desc { color: var(--text); opacity: .9; margin-bottom: 8px; font-weight: 500; }
+    .project-status { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 16px; }
+    .project-status .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .project-status.is-live .dot { background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.15); }
+    .project-status.is-ready .dot { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245,158,11,.15); }
+    .btn-case { align-self: flex-start; min-height: 42px; padding: 9px 16px; font-size: 14.5px; margin-bottom: 20px; }
+    .btn-case svg { transition: transform .2s; }
+    .btn-case:hover svg { transform: translateX(3px); }
+    .project-body .stores { margin-top: auto; }
+
+    /* ---------- Case-study dialog ---------- */
+    .case {
+      width: min(780px, calc(100% - 32px)); max-height: calc(100dvh - 48px);
+      padding: 0; border: 1px solid var(--border); border-radius: 20px;
+      background: var(--surface); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.5);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    .case::backdrop { background: rgba(5, 4, 12, .65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .case[open] { animation: case-in .28s ease; }
+    @keyframes case-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    html:has(.case[open]) { overflow: hidden; }
+    .case-head {
+      position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding: 24px 28px 18px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .case-head .eyebrow { margin-bottom: 6px; }
+    .case-title { font-size: clamp(20px, 3vw, 26px); font-weight: 800; }
+    .case-tagline { color: var(--muted); margin-top: 6px; }
+    .case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+    .case-meta .project-status { margin: 0; }
+    .case-close { flex-shrink: 0; }
+    .case-body { padding: 4px 28px 32px; }
+    .case-body h4 {
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--accent); margin: 26px 0 10px;
+    }
+    .case-body p { color: var(--muted); }
+    .case-body ul.points { list-style: none; display: grid; gap: 8px; }
+    .case-body ul.points li { position: relative; padding-left: 20px; font-size: 15px; }
+    .case-body ul.points li::before {
+      content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px;
+      background: var(--accent); transform: rotate(45deg);
+    }
+    .case-body .tags { margin-bottom: 0; }
+    .case-body .stores { margin-top: 26px; }
+    @media (max-width: 600px) {
+      .case { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0; }
+      .case-head { padding: 18px 20px 14px; }
+      .case-body { padding: 0 20px 28px; }
+    }
+
+    @media (max-width: 900px) { .projects-grid { grid-template-columns: 1fr; } }
+    /* An odd last card spans the full row as a horizontal card on wide screens */
+    @media (min-width: 901px) {
+      .projects-grid > .project:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+      .projects-grid > .project:last-child:nth-child(odd) .project-media {
+        flex: 0 0 44%; height: auto; min-height: 380px; border-bottom: 0; border-right: 1px solid var(--border);
+      }
+      .projects-grid > .project:last-child:nth-child(odd) .shots,
+      .projects-grid > .project:last-child:nth-child(odd) .phone-mock { max-height: 400px; }
+      .projects-grid > .project:last-child:nth-child(odd) .project-body { padding: 32px; }
+    }
+    @media (max-width: 480px) { .project-media { height: 320px; } .project-body { padding: 20px; } }
+
+    /* ---------- Timeline ---------- */
+    .timeline { position: relative; list-style: none; padding-left: 32px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px;
+      background: linear-gradient(var(--violet), var(--cyan) 50%, var(--border));
+    }
+    .tl-item { position: relative; padding-bottom: 32px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -30px; top: 8px; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent);
+    }
+    section.alt .tl-item::before { background: var(--bg-alt); }
+    .tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+    .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+    .tl-role { font-size: 18px; font-weight: 700; }
+    .tl-date { font-size: 14px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .tl-company { color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .tl-desc { margin-top: 10px; font-size: 15px; color: var(--muted); }
+
+    /* ---------- Education ---------- */
+    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .edu-card h3 { font-size: 18px; font-weight: 700; }
+    .edu-school { color: var(--muted); margin-top: 4px; }
+    .edu-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    @media (max-width: 720px) { .edu-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Contact ---------- */
+    .contact-card {
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 56px 24px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .contact-card::before {
+      content: ""; position: absolute; inset: auto -10% -60% -10%; height: 300px;
+      background: radial-gradient(ellipse at 35% 50%, var(--glow-a), transparent 60%), radial-gradient(ellipse at 70% 50%, var(--glow-b), transparent 60%); pointer-events: none;
+    }
+    .contact-card > * { position: relative; }
+    .contact-card p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); margin: 14px auto 28px; max-width: 46ch; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .contact-email { margin-top: 18px; font-size: 15px; color: var(--muted); }
+
+    footer { padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* ---------- Scroll-in animation (only when JS runs) ---------- */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 64px 0; }
+      .hero { padding: 64px 0 64px; }
+      .hero-cta .btn { flex: 1 1 auto; }
+      .hero-loc { display: flex; margin: 6px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm18 2-10 7L2 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.52.85l14-8.5a1 1 0 0 0 0-1.7l-14-8.5A1 1 0 0 0 5 3.5z"/></symbol>
+    <symbol id="i-appstore" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9.5 6.5 15 16.5M14.5 6.5 9 16.5M6.5 13.5h11"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Atul Fulare, back to top">Atul<span>.</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1.5 12h2M20.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="hero-intro reveal">Hi, I'm <strong>Atul Fulare</strong>
+          <span class="hero-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Mumbai, Maharashtra</span>
+        </p>
+        <h1 class="reveal"><span class="hl">Flutter Developer</span> building fast, reliable Android &amp; iOS apps</h1>
+        <p class="hero-sub reveal">
+          <strong>2+ years</strong> building and shipping cross-platform apps live on the Google Play Store and Apple App Store, including a B2B pharma marketplace with <strong>50K+ downloads</strong> and a <strong>4.0★ rating</strong>.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#projects">
+            View Projects <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </a>
+          <a class="btn btn-outline" href="mailto:atulphulare@gmail.com">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg> Contact Me
+          </a>
+          <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-download"/></svg> Download Resume
+          </a>
+          <div class="hero-social">
+            <a class="icon-btn" href="https://www.linkedin.com/in/atul-phulare/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+              <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+            </a>
+            <a class="icon-btn" href="https://github.com/AtulPhulare" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+              <svg aria-hidden="true"><use href="#i-github"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="alt" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">About</span>
+          <h2 class="section-title">From product idea to store release</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>I turn product ideas into <strong>fast, reliable Android and iOS apps</strong> and take them from architecture to store release. I've built apps for <strong>pharma, healthcare, social, property and retail</strong>.</p>
+            <p>I work with clean, feature-based architecture (<strong>BLoC/Cubit or GetX</strong>), in Agile sprints with designers and backend teams.</p>
+            <p>Open to <strong>Flutter Developer roles in Mumbai or remote</strong>.</p>
+          </div>
+          <aside class="about-card reveal" aria-label="Quick facts">
+            <dl>
+              <div><dt>Role</dt><dd>Flutter Developer</dd></div>
+              <div><dt>Location</dt><dd>Mumbai, Maharashtra</dd></div>
+              <div><dt>Platforms</dt><dd>Android &amp; iOS</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:atulphulare@gmail.com">atulphulare@gmail.com</a></dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Skills</span>
+          <h2 class="section-title">Tools of the trade</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Languages &amp; Frameworks</h3>
+            <ul class="chips">
+              <li class="chip">Dart</li><li class="chip">Flutter</li><li class="chip">Swift (platform channels)</li><li class="chip">Kotlin (platform channels)</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>State Management &amp; Architecture</h3>
+            <ul class="chips">
+              <li class="chip">BLoC/Cubit</li><li class="chip">GetX</li><li class="chip">Provider</li><li class="chip">Riverpod</li><li class="chip">Clean Architecture</li><li class="chip">MVVM</li><li class="chip">MVC</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Backend &amp; Data</h3>
+            <ul class="chips">
+              <li class="chip">REST APIs (Dio)</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">FCM</li><li class="chip">Firebase Analytics</li><li class="chip">Socket.IO</li><li class="chip">AWS S3</li><li class="chip">Hive</li><li class="chip">SQLite</li><li class="chip">SharedPreferences</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Integrations &amp; UI</h3>
+            <ul class="chips">
+              <li class="chip">Agora RTC</li><li class="chip">CallKit/PushKit</li><li class="chip">Razorpay</li><li class="chip">Google Maps</li><li class="chip">QR Scanning</li><li class="chip">Biometric Auth</li><li class="chip">Deep Linking</li><li class="chip">Localization</li><li class="chip">Animations</li><li class="chip">Charts</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools</h3>
+            <ul class="chips">
+              <li class="chip">Android Studio</li><li class="chip">VS Code</li><li class="chip">Xcode</li><li class="chip">Git</li><li class="chip">GitHub</li><li class="chip">Bitbucket</li><li class="chip">Postman</li><li class="chip">Figma</li><li class="chip">Canva</li><li class="chip">Codemagic (CI/CD)</li><li class="chip">Play Store &amp; App Store publishing</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Process</h3>
+            <ul class="chips">
+              <li class="chip">Agile/Scrum</li><li class="chip">Jira</li><li class="chip">Code Reviews</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <!--
+      Screenshots: drop phone screenshots into the /images folder using the file
+      names below (e.g. images/medimny.png). Until a file exists, a placeholder is shown.
+    -->
+    <section class="alt" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Projects</span>
+          <h2 class="section-title">Apps I've built and shipped</h2>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- 1. Medimny -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/medimny.png" alt="Medimny app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/medimny-2.png" alt="Medimny app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:262" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">M</span><span class="pm-name">Medimny</span><span class="pm-sub">B2B Pharma Marketplace</span><span class="pm-row"><i></i>Seller comparison</span><span class="pm-row"><i></i>Pricing &amp; offers</span><span class="pm-row"><i></i>Wallet &amp; payments</span><span class="pm-stat">50K+ downloads · 4.0★</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>Medimny — B2B Pharma Marketplace</h3><span class="badges"></span></div>
+              <p class="project-desc">Two production apps that connect pharmacies with medicine distributors across India.</p>
+              <p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live · Buyer app: 50K+ downloads, 4.0★ on Play Store</p>
+              <ul class="points">
+                <li>Buyer app: seller comparison, a cart grouped by seller, a pricing &amp; offers engine and a digital wallet.</li>
+                <li>Seller app: inventory, order processing and manifests, sales charts, campaigns, settlements and role-based staff permissions.</li>
+                <li>About 520 Dart files in feature-based Clean Architecture with GetX; OTP onboarding, FCM, deep linking and AES encryption.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">Flutter</li><li class="tag">GetX</li><li class="tag">Clean Architecture</li><li class="tag">Firebase</li><li class="tag">REST APIs</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-medimny" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <div class="stores">
+                <div><div class="store-group-label">Buyer app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.medimny" target="_blank" rel="noopener noreferrer" aria-label="Medimny Buyer on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/medimny/id1560601461" target="_blank" rel="noopener noreferrer" aria-label="Medimny Buyer on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+                <div><div class="store-group-label">Seller app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=app.medimny.seller" target="_blank" rel="noopener noreferrer" aria-label="Medimny Seller on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/in/app/medimny-seller/id6739286781" target="_blank" rel="noopener noreferrer" aria-label="Medimny Seller on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Fan–Celebrity Video Calling Apps -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/video-calling.png" alt="Fan–Celebrity Video Calling Apps app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/video-calling-2.png" alt="Fan–Celebrity Video Calling Apps app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:190" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">▶</span><span class="pm-name">Video Calls</span><span class="pm-sub">Fan ↔ Celebrity</span><span class="pm-row"><i></i>1:1 Agora video</span><span class="pm-row"><i></i>Picture-in-picture</span><span class="pm-row"><i></i>Rings when locked</span><span class="pm-stat">Launch-ready</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>Fan–Celebrity Video Calling Apps</h3><span class="badges"></span></div>
+              <p class="project-desc">Paid 1:1 video calls between fans and celebrities, with native call handling on iOS and Android.</p>
+              <p class="project-status is-ready"><span class="dot" aria-hidden="true"></span>Launch-ready · not yet on the stores</p>
+              <ul class="points">
+                <li>1:1 Agora video with timed sessions, picture-in-picture and speaker, earpiece and Bluetooth switching.</li>
+                <li>CallKit/PushKit on iOS and full-screen call notifications on Android, so calls ring on locked and killed devices.</li>
+                <li>A data-channel handshake and heartbeat keep both apps in sync; Swift and Kotlin platform channels for audio devices.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">Agora RTC</li><li class="tag">CallKit</li><li class="tag">PushKit</li><li class="tag">Swift</li><li class="tag">Kotlin</li><li class="tag">FCM</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-video-calling" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+
+            </div>
+          </article>
+
+          <!-- 3. Lunara -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/lunara.png" alt="Lunara app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/lunara-2.png" alt="Lunara app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:285" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">L</span><span class="pm-name">Lunara</span><span class="pm-sub">Women-only community</span><span class="pm-row"><i></i>Verified profiles</span><span class="pm-row"><i></i>Real-time chat</span><span class="pm-row"><i></i>AI reminders</span><span class="pm-stat">13 modules</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>Lunara — Women-Only Community App</h3><span class="badges"></span></div>
+              <p class="project-desc">A private, verified community where women connect, share and heal together.</p>
+              <p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live on Google Play &amp; the App Store</p>
+              <ul class="points">
+                <li>Verification gate: phone OTP, selfie upload and approval before anyone gets in.</li>
+                <li>13 feature modules, including a feed, city posts, AI chatbots, a marketplace, matching and Heal Together.</li>
+                <li>Real-time Socket.IO chat, direct AWS S3 uploads, voice-driven AI reminders and Razorpay payments.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">GetX</li><li class="tag">Socket.IO</li><li class="tag">AWS S3</li><li class="tag">Razorpay</li><li class="tag">FCM</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-lunara" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <div class="stores">
+                <div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.suryavarta.lunara" target="_blank" rel="noopener noreferrer" aria-label="Lunara on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/in/app/lunara-together/id6756604723" target="_blank" rel="noopener noreferrer" aria-label="Lunara on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Europea -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/europea.png" alt="Europea app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/europea-2.png" alt="Europea app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:215" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">E</span><span class="pm-name">Europea</span><span class="pm-sub">Owners &amp; Cleaners</span><span class="pm-row"><i></i>Finance charts</span><span class="pm-row"><i></i>Booking calendar</span><span class="pm-row"><i></i>English / French</span><span class="pm-stat">2 role-based apps</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>Europea — Property &amp; Cleaning Management</h3><span class="badges"></span></div>
+              <p class="project-desc">Two role-based apps that connect property owners with their cleaning teams.</p>
+              <p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live on Google Play &amp; the App Store</p>
+              <ul class="points">
+                <li>Owners app: dashboard, finance charts, booking calendar and full English/French localization.</li>
+                <li>Cleaners app: assigned properties, start/end cleaning sessions and compressed photo proof of work.</li>
+                <li>Clean Architecture (Cubit → UseCase → Repository) with get_it, fpdart Either results and Hive caching.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">BLoC/Cubit</li><li class="tag">Clean Architecture</li><li class="tag">get_it</li><li class="tag">Dio</li><li class="tag">Hive</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-europea" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <div class="stores">
+                <div><div class="store-group-label">Owners app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.europea.owners" target="_blank" rel="noopener noreferrer" aria-label="Europea Owners on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/europea-owners/id1358374075" target="_blank" rel="noopener noreferrer" aria-label="Europea Owners on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+                <div><div class="store-group-label">Cleaners app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.europea.cleaners" target="_blank" rel="noopener noreferrer" aria-label="Europea Cleaners on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/europea-team/id1634386312" target="_blank" rel="noopener noreferrer" aria-label="Europea Cleaners on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Limb-Lab -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/limb-lab.png" alt="Limb-Lab app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/limb-lab-2.png" alt="Limb-Lab app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:172" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">L</span><span class="pm-name">Limb-Lab</span><span class="pm-sub">Patient ↔ Clinician</span><span class="pm-row"><i></i>Real-time chat</span><span class="pm-row"><i></i>Biometric login</span><span class="pm-row"><i></i>Auto token refresh</span><span class="pm-stat">Healthcare</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>Limb-Lab — Patient–Clinician Communication</h3><span class="badges"></span></div>
+              <p class="project-desc">Keeps prosthetic-limb users connected to their clinicians between appointments.</p>
+              <p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live · Google Play (US only) &amp; the App Store</p>
+              <ul class="points">
+                <li>Two roles in one app: clients link with a clinician code; clinicians get a dashboard of client conversations.</li>
+                <li>Real-time Socket.IO chat with reconnection logic and image sharing through AWS S3.</li>
+                <li>Biometric login, secure token storage and automatic token refresh with request queueing.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">GetX</li><li class="tag">Dio</li><li class="tag">Socket.IO</li><li class="tag">AWS S3</li><li class="tag">Biometrics</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-limb-lab" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <div class="stores">
+                <div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.limblabprod.app" target="_blank" rel="noopener noreferrer" aria-label="Limb-Lab on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/limb-lab-connect/id1583843761" target="_blank" rel="noopener noreferrer" aria-label="Limb-Lab on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. ShopKya -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/shopkya.png" alt="ShopKya app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/shopkya-2.png" alt="ShopKya app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:245" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">S</span><span class="pm-name">ShopKya</span><span class="pm-sub">Shopping rewards</span><span class="pm-row"><i></i>Bill upload</span><span class="pm-row"><i></i>UPI rewards</span><span class="pm-row"><i></i>In-store QR scan</span><span class="pm-stat">1K+ downloads · 4.4★</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>ShopKya — Shopping Rewards App</h3><span class="badges"><span class="badge">Contributor</span></span></div>
+              <p class="project-desc">Turns everyday shopping bills into real money rewards.</p>
+              <p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live · 1K+ downloads, 4.4★ on Play Store</p>
+              <ul class="points">
+                <li>Contributed bill upload by camera, PDF or files shared in from other apps, with preview and submit.</li>
+                <li>Contributed rewards via UPI cash-out or QR-scan spending at partner shops.</li>
+                <li>The app is built on feature-first GetX with one shared REST client and shared services for location, connectivity and analytics.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">GetX</li><li class="tag">REST APIs</li><li class="tag">Firebase</li><li class="tag">QR Scanning</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-shopkya" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <div class="stores">
+                <div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.infiiny.shopkya" target="_blank" rel="noopener noreferrer" aria-label="ShopKya on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/shopkya/id6499516759" target="_blank" rel="noopener noreferrer" aria-label="ShopKya on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. EternizeMe -->
+          <article class="project reveal">
+            <div class="project-media">
+              <div class="shots"><img src="images/eternizeme.png" alt="EternizeMe app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/eternizeme-2.png" alt="EternizeMe app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:300" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">∞</span><span class="pm-name">EternizeMe</span><span class="pm-sub">Digital legacy</span><span class="pm-row"><i></i>Memories</span><span class="pm-row"><i></i>Secure diary</span><span class="pm-row"><i></i>Trusted network</span><span class="pm-stat">Launch-ready</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><h3>EternizeMe — Digital Legacy App</h3><span class="badges"><span class="badge">Contributor</span></span></div>
+              <p class="project-desc">Leave messages and important information for the people you love, delivered at the right time.</p>
+              <p class="project-status is-ready"><span class="dot" aria-hidden="true"></span>Launch-ready · not yet on the stores</p>
+              <ul class="points">
+                <li>Memories in text, voice notes, photos and videos, each shared Now, After Death or Never.</li>
+                <li>A secure diary of bank accounts, insurance and investments, each allocated to specific people.</li>
+                <li>A death-trigger flow with an override time and grace period that safeguard against false alarms.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">BLoC</li><li class="tag">Clean Architecture</li><li class="tag">Dio</li><li class="tag">Retrofit</li><li class="tag">Hive</li></ul>
+              <button class="btn btn-outline btn-case" type="button" data-case="case-eternizeme" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Case-study dialogs -->
+      <dialog class="case" id="case-medimny" aria-labelledby="case-medimny-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-medimny-title">Medimny — B2B Pharma Marketplace</h3>
+            <p class="case-tagline">Two production apps that connect pharmacies with medicine distributors across India.</p>
+            <div class="case-meta"><p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live · Buyer app: 50K+ downloads, 4.0★ on Play Store</p></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>Medimny is a B2B marketplace for the pharma supply chain. The Buyer app lets pharmacies find, compare and order medicines from many distributors; the Seller app gives distributors one place to run inventory, orders, promotions and payouts. I built both apps for Android and iOS.</p>
+          <h4>My role</h4><p>Flutter developer across both apps: architecture, feature development, integrations and store releases.</p>
+          <h4>Buyer app</h4><ul class="points"><li>Product search with suggestions, and filters by category, manufacturer, discount and offers</li><li>Side-by-side comparison of different sellers for the same product</li><li>A cart that groups items by seller, with checkout by cash on delivery or online payment</li><li>Order tracking, cancellation and ratings</li><li>A pricing and offers engine for GST-inclusive prices, discounts, vouchers, campaign banners and best-offer suggestions</li><li>A digital wallet with recharge and transaction history</li></ul><h4>Seller app</h4><ul class="points"><li>Inventory management: add, edit, hide and update stock</li><li>Order processing and manifest generation</li><li>A sales dashboard with charts (fl_chart)</li><li>Campaign and discount setup, including same-product and different-product bonuses and discounts on PTR</li><li>Settlement and remittance tracking, and bank account management</li><li>Role-based staff management with module-level permissions, buyer groups, vacation mode, bulk and product request workflows, and in-app support tickets with a timeline view</li></ul><h4>Technical highlights</h4><ul class="points"><li>About 520 Dart files organised by feature, with separate Model, Domain and Presentation layers</li><li>GetX for state management, dependency injection and routing</li><li>Onboarding with OTP sign-up, guest browsing, and compliance document upload (drug licence, GST) by camera or file picker, with image compression and an in-app PDF viewer</li><li>Firebase Cloud Messaging, deep linking (app_links), forced update checks and connectivity monitoring</li><li>AES encryption of sensitive data (encrypt, pointycastle)</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">GetX</li><li class="tag">Clean Architecture</li><li class="tag">REST APIs</li><li class="tag">Firebase (FCM)</li><li class="tag">fl_chart</li><li class="tag">app_links</li><li class="tag">AES encryption</li></ul>
+          <div class="stores">
+            <div><div class="store-group-label">Buyer app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.medimny" target="_blank" rel="noopener noreferrer" aria-label="Medimny Buyer on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/medimny/id1560601461" target="_blank" rel="noopener noreferrer" aria-label="Medimny Buyer on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+            <div><div class="store-group-label">Seller app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=app.medimny.seller" target="_blank" rel="noopener noreferrer" aria-label="Medimny Seller on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/in/app/medimny-seller/id6739286781" target="_blank" rel="noopener noreferrer" aria-label="Medimny Seller on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="case" id="case-video-calling" aria-labelledby="case-video-calling-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-video-calling-title">Fan–Celebrity Video Calling Apps</h3>
+            <p class="case-tagline">Paid 1:1 video calls between fans and celebrities, with native call handling on iOS and Android.</p>
+            <div class="case-meta"><p class="project-status is-ready"><span class="dot" aria-hidden="true"></span>Launch-ready · not yet on the stores</p></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>Two Flutter apps, one for fans and one for celebrities, that connect fans with celebrities in timed one-to-one video calls. The hardest part was making calls behave like real phone calls: ringing on a locked or closed phone, surviving interruptions, and keeping both apps in sync.</p>
+          <h4>My role</h4><p>Flutter developer on both apps, including the native iOS and Android code, the call architecture and a full UI redesign.</p>
+          <h4>Video calling</h4><ul class="points"><li>Real-time 1:1 video on Agora RTC with timed sessions, and a free resume when a call ends early</li><li>Picture-in-picture, mic and camera controls, and a WhatsApp-style picker for speaker, earpiece and Bluetooth audio</li><li>A data-channel handshake and heartbeat between the two apps, so both sides stay in sync on connect, hold and hang-up</li><li>Detection of regular phone calls taken mid-session (polling on Android, CXCallObserver on iOS), which pauses the call clock fairly</li></ul><h4>Native call handling</h4><ul class="points"><li>CallKit and PushKit on iOS and full-screen call notifications on Android, so calls ring on locked and killed devices</li><li>Fixed a CallKit race condition, missed VoIP pushes, and declines lost when Android had closed the app</li><li>Silent data-only FCM pushes that cancel a call, with background handlers in a separate Dart isolate</li><li>Swift and Kotlin platform channels for audio-device detection</li><li>Moved the iOS app to the UIScene lifecycle with an explicit FlutterEngine to fix a launch crash on iOS 27</li></ul><h4>Product and code quality</h4><ul class="points"><li>Led a full UI redesign to immersive photo cards</li><li>Built the earnings dashboard (fl_chart), a paginated wishlist, reviews and reporting, permission handling and deep links</li><li>Split a large video-call controller into separate PiP, Agora, signalling and audio services, to make it easier to maintain and test</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">GetX</li><li class="tag">Agora RTC</li><li class="tag">CallKit</li><li class="tag">PushKit</li><li class="tag">Swift</li><li class="tag">Kotlin</li><li class="tag">Firebase Cloud Messaging</li><li class="tag">fl_chart</li></ul>
+
+        </div>
+      </dialog>
+      <dialog class="case" id="case-lunara" aria-labelledby="case-lunara-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-lunara-title">Lunara — Women-Only Community App</h3>
+            <p class="case-tagline">A private, verified community where women connect, share and heal together.</p>
+            <div class="case-meta"><p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live on Google Play &amp; the App Store</p></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>Lunara is a women-only social app. Every new member is verified with a selfie and approved before joining, which keeps the space safe and genuine. Inside, members can post, find what's happening in their city, chat with AI companions, buy and sell pre-loved items, explore local businesses, match and message, and support each other in the Heal Together community.</p>
+          <h4>My role</h4><p>Flutter developer: app architecture, feature modules, real-time chat and integrations.</p>
+          <h4>Key features</h4><ul class="points"><li>Verification gate: phone OTP sign-up, selfie upload, and pending, under-review, declined and verified states before anyone gets in</li><li>Eight tabs in two swipeable sets: Tea (feed with likes, comments, views and reports), In My City (location-based posts), AI chatbots, Pre-Loved marketplace, Chat, Business listings, Matched (swipe matching) and Heal Together</li><li>Voice-driven AI reminders: describe a reminder by voice or text, then preview and confirm it</li><li>Access codes bought through Razorpay, redeemed and listed in-app</li><li>Profile and safety tools: image cropping, blocking users, support, and account deletion with an OTP check</li></ul><h4>Technical highlights</h4><ul class="points"><li>13 feature modules in a feature-first GetX structure, each with bindings, controllers, models, screens and widgets</li><li>Real-time one-to-one chat over Socket.IO with token authentication, typing indicators, online status, deletes and leaving a conversation</li><li>Images uploaded directly to AWS S3, with only the URLs sent to the API</li><li>A blocked-account response clears the session and returns the user to login</li><li>FCM plus local notifications, deep links that open after login, an offline screen, and Meta analytics started after the first frame so the iOS tracking prompt resolves correctly</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">GetX</li><li class="tag">REST APIs</li><li class="tag">Socket.IO</li><li class="tag">AWS S3</li><li class="tag">Firebase Cloud Messaging</li><li class="tag">Razorpay</li><li class="tag">speech_to_text</li><li class="tag">geolocator</li><li class="tag">app_links</li></ul>
+          <div class="stores">
+            <div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.suryavarta.lunara" target="_blank" rel="noopener noreferrer" aria-label="Lunara on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/in/app/lunara-together/id6756604723" target="_blank" rel="noopener noreferrer" aria-label="Lunara on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="case" id="case-europea" aria-labelledby="case-europea-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-europea-title">Europea — Property &amp; Cleaning Management</h3>
+            <p class="case-tagline">Two role-based apps that connect property owners with their cleaning teams.</p>
+            <div class="case-meta"><p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live on Google Play &amp; the App Store</p></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>Europea is a property management service. Europea Owners gives property owners a clear view of everything they own: properties and projects, upcoming bookings, finances and events, in English or French. Europea Cleaners gives cleaning staff a simple daily tool to run a cleaning session and prove the work was done, so owners always know their property is cared for.</p>
+          <h4>My role</h4><p>Flutter developer on both apps, built on one shared Clean Architecture with BLoC (Cubit).</p>
+          <h4>Owners app</h4><ul class="points"><li>Owner dashboard, property list, and adding new properties</li><li>Property and project details with project stats</li><li>Accounting and finance screens with charts (Syncfusion, fl_chart) and a finance activation email</li><li>Booking calendar to list, create and cancel bookings (table_calendar)</li><li>Events, PDF documents in an in-app viewer, invite a friend, and push notifications</li><li>Full English and French localization</li></ul><h4>Cleaners app</h4><ul class="points"><li>List of properties assigned to the cleaner, and adding tasks</li><li>A “currently serving” session screen to start and end a cleaning session</li><li>Photo upload as proof of work, compressed before upload</li><li>Reports and comments with likes</li></ul><h4>Technical highlights</h4><ul class="points"><li>Clean Architecture by feature: Screen → Cubit → UseCase → Repository → DataSource → Dio API service</li><li>Repositories return Either&lt;Failure, T&gt; (fpdart), handled with fold in the cubits</li><li>Dependency injection with get_it for Dio, services, data sources, repositories, use cases and cubits</li><li>Hive caching of the token and dashboard data in the Owners app</li><li>A startup update check that falls back to opening the app if it fails or takes over 5 seconds, so it never blocks users</li><li>Portrait-locked layouts for phones and tablets</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">flutter_bloc (Cubit)</li><li class="tag">Clean Architecture</li><li class="tag">get_it</li><li class="tag">Dio</li><li class="tag">fpdart</li><li class="tag">Hive</li><li class="tag">easy_localization</li><li class="tag">Syncfusion</li><li class="tag">fl_chart</li><li class="tag">table_calendar</li><li class="tag">Firebase (Messaging, Analytics)</li></ul>
+          <div class="stores">
+            <div><div class="store-group-label">Owners app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.europea.owners" target="_blank" rel="noopener noreferrer" aria-label="Europea Owners on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/europea-owners/id1358374075" target="_blank" rel="noopener noreferrer" aria-label="Europea Owners on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+            <div><div class="store-group-label">Cleaners app</div><div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.europea.cleaners" target="_blank" rel="noopener noreferrer" aria-label="Europea Cleaners on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/europea-team/id1634386312" target="_blank" rel="noopener noreferrer" aria-label="Europea Cleaners on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="case" id="case-limb-lab" aria-labelledby="case-limb-lab-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-limb-lab-title">Limb-Lab — Patient–Clinician Communication</h3>
+            <p class="case-tagline">Keeps prosthetic-limb users connected to their clinicians between appointments.</p>
+            <div class="case-meta"><p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live · Google Play (US only) &amp; the App Store</p></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>Limb-Lab connects people who use prosthetic limbs with their clinicians. Clients join by entering their clinician's code, then message the clinician directly, share photos and explore helpful articles and videos. Clinicians get a dashboard of all their client conversations so they can respond in real time. Secure biometric login keeps health conversations private.</p>
+          <h4>My role</h4><p>Flutter developer: both user roles, real-time chat, authentication and security.</p>
+          <h4>Key features</h4><ul class="points"><li>Two roles in one app, each with its own experience: clients and clinicians</li><li>Client side: clinician-code linking, chat, articles and video resources, and settings</li><li>Clinician side: a dashboard of client conversations, chat, settings and notifications</li><li>Onboarding, policy pages in a web view, push notifications and analytics</li></ul><h4>Technical highlights</h4><ul class="points"><li>Real-time chat over a dedicated Socket.IO service with reconnection logic, and image sharing through AWS S3</li><li>One shared Dio client that adds the bearer token to every request and refreshes it when it expires, queueing other requests meanwhile, so users are never logged out mid-task</li><li>Biometric login (local_auth) and secure token storage (flutter_secure_storage)</li><li>Feature-first GetX with repositories: bindings inject the controller and repository per route</li><li>Forced update check at startup</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">GetX</li><li class="tag">Dio</li><li class="tag">Socket.IO</li><li class="tag">AWS S3</li><li class="tag">Firebase (Messaging, Analytics)</li><li class="tag">flutter_secure_storage</li><li class="tag">local_auth</li><li class="tag">flutter_inappwebview</li></ul>
+          <div class="stores">
+            <div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.limblabprod.app" target="_blank" rel="noopener noreferrer" aria-label="Limb-Lab on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/limb-lab-connect/id1583843761" target="_blank" rel="noopener noreferrer" aria-label="Limb-Lab on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="case" id="case-shopkya" aria-labelledby="case-shopkya-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-shopkya-title">ShopKya — Shopping Rewards App</h3>
+            <p class="case-tagline">Turns everyday shopping bills into real money rewards.</p>
+            <div class="case-meta"><p class="project-status is-live"><span class="dot" aria-hidden="true"></span>Live · 1K+ downloads, 4.4★ on Play Store</p><span class="badge">Contributor</span></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>ShopKya rewards people for shopping at partner stores across India. Users browse offers, buy at a partner shop, then upload the bill as a photo, a PDF or a file shared from another app. Each approved bill earns rewards, which can be withdrawn to a bank account over UPI or spent at a shop by scanning its QR code. A separate Retail Partner app serves the shops.</p>
+          <h4>My role</h4><p>Contributor: I worked on key features of the customer app alongside the team, including bill upload by camera, PDF or share-in, and rewards via UPI or in-store QR scan.</p>
+          <h4>Key features of the app</h4><ul class="points"><li>Three ways to get a bill in: camera capture, PDF upload, and files shared in from other apps, with preview and submit</li><li>Order status tracking for each uploaded bill</li><li>Rewards balance with UPI cash-out and QR-scan spending at partner shops</li><li>Offer discovery: categories, search, a map of partner shops, “only at store” deals and promo videos with view tracking that persists across screens</li><li>Phone OTP login, profile with UPI details, favourites, invite a friend, force-update and maintenance screens</li></ul><h4>Technical highlights</h4><ul class="points"><li>Feature-first GetX: every feature uses the same binding, controller, screens, model and widgets folders</li><li>One shared REST client for GET, POST, PUT and multipart uploads, with a switch between live and staging servers</li><li>Shared services for location, connectivity, version checks, receiving shared files, and analytics (Firebase Analytics, Facebook App Events)</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">GetX</li><li class="tag">REST APIs</li><li class="tag">Firebase (Messaging, Analytics)</li><li class="tag">Facebook App Events</li><li class="tag">geolocator</li><li class="tag">camera</li><li class="tag">mobile_scanner</li><li class="tag">video_player</li></ul>
+          <div class="stores">
+            <div class="store-row"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.infiiny.shopkya" target="_blank" rel="noopener noreferrer" aria-label="ShopKya on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="lines"><span class="small">Get it on</span><span class="big">Google Play</span></span></a><a class="store-btn" href="https://apps.apple.com/us/app/shopkya/id6499516759" target="_blank" rel="noopener noreferrer" aria-label="ShopKya on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-appstore"/></svg><span class="lines"><span class="small">Download on the</span><span class="big">App Store</span></span></a></div>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="case" id="case-eternizeme" aria-labelledby="case-eternizeme-title">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h3 class="case-title" id="case-eternizeme-title">EternizeMe — Digital Legacy App</h3>
+            <p class="case-tagline">Leave messages and important information for the people you love, delivered at the right time.</p>
+            <div class="case-meta"><p class="project-status is-ready"><span class="dot" aria-hidden="true"></span>Launch-ready · not yet on the stores</p><span class="badge">Contributor</span></div>
+          </div>
+          <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="case-body">
+          <h4>Overview</h4><p>EternizeMe helps people plan their digital legacy. Users record written notes, voice recordings, photos and videos for loved ones and choose whether each is shared now, after they pass away, or never. They can also securely store important information such as bank accounts, insurance policies and investments, and choose exactly who receives each item. Trusted people they nominate can report their passing, with a built-in waiting period to cancel any false alarm.</p>
+          <h4>My role</h4><p>Contributor on parts of the app, working alongside the team.</p>
+          <h4>Key features of the app</h4><ul class="points"><li>Memories in text, voice notes with live waveforms, photos and videos, each shared Now, After Death or Never</li><li>A secure diary of bank accounts, insurance, broker and fund holdings, nominees and joint holders, each allocated to specific people</li><li>A trusted network built from contacts, and nominated Emergency Notifiers</li><li>A death-trigger flow with an override time and grace period that safeguard against false alarms</li><li>MPIN lock, storage usage, Razorpay subscriptions, transaction history and account deletion</li></ul><h4>Technical highlights</h4><ul class="points"><li>Clean Architecture with BLoC: data, domain and presentation layers per feature</li><li>GetIt for dependency injection, Dio and Retrofit for a typed REST API, Hive and SharedPreferences for local storage</li><li>Media capture and processing with ffmpeg, camera, record and just_audio</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">BLoC</li><li class="tag">Clean Architecture</li><li class="tag">GetIt</li><li class="tag">Dio</li><li class="tag">Retrofit</li><li class="tag">Hive</li><li class="tag">Firebase Cloud Messaging</li><li class="tag">Razorpay</li><li class="tag">ffmpeg</li></ul>
+
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Experience</span>
+          <h2 class="section-title">Where I've worked</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-head"><h3 class="tl-role">Flutter Developer</h3><span class="tl-date">Feb 2025 – Present</span></div>
+              <p class="tl-company">Infiny Webcom</p>
+              <p class="tl-desc">Built or contributed to apps across pharma, healthcare, social, property and retail; owned most apps end to end. Set up Codemagic CI/CD, FCM, deep linking and analytics. Agile sprints.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-head"><h3 class="tl-role">Flutter Developer</h3><span class="tl-date">Jul 2024 – Oct 2024</span></div>
+              <p class="tl-company">Dataviv Technologies</p>
+              <p class="tl-desc">Owned end-to-end development of PlayerLinc, from UI and API integration to release.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-head"><h3 class="tl-role">Flutter Developer Intern</h3><span class="tl-date">Mar 2024 – May 2024</span></div>
+              <p class="tl-company">Vue Nice Technology</p>
+              <p class="tl-desc">Flutter features with GetX, ObjectBox and MVC/MVVM.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-head"><h3 class="tl-role">Web Development Intern</h3><span class="tl-date">Jul 2023 – Oct 2023</span></div>
+              <p class="tl-company">Digiliyo Technologies</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="alt" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Education</span>
+          <h2 class="section-title">Academic background</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="edu-card reveal">
+            <h3>B.Tech, Information Technology</h3>
+            <p class="edu-school">Chhatrapati Shivaji Maharaj University</p>
+            <div class="edu-meta"><span class="tag">2021 – 2024</span><span class="tag">CGPA 8.2</span></div>
+          </div>
+          <div class="edu-card reveal">
+            <h3>Diploma in Information Technology</h3>
+            <p class="edu-school">Shri Bhagubhai Mafatlal Polytechnic</p>
+            <div class="edu-meta"><span class="tag">2018 – 2021</span><span class="tag">82%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 class="section-title">Let's build something together</h2>
+          <p class="lead">Open to Flutter Developer roles in Mumbai or remote.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:atulphulare@gmail.com">
+              <svg aria-hidden="true"><use href="#i-mail"/></svg> Email Me
+            </a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/atul-phulare/" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
+            </a>
+            <a class="btn btn-outline" href="https://github.com/AtulPhulare" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-github"/></svg> GitHub
+            </a>
+          </div>
+          <p class="contact-email"><a href="mailto:atulphulare@gmail.com">atulphulare@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> Atul Fulare</span>
+      <span>Built with HTML, CSS &amp; a little JavaScript.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      // Theme toggle
+      var themeBtn = document.getElementById("theme-toggle");
+      function syncThemeLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", isDark ? "#08070f" : "#faf9ff");
+      }
+      syncThemeLabel();
+      themeBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncThemeLabel();
+      });
+
+      // Mobile menu
+      var menuBtn = document.getElementById("menu-toggle");
+      var links = document.getElementById("nav-links");
+      function setMenu(open) {
+        links.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      menuBtn.addEventListener("click", function () { setMenu(!links.classList.contains("open")); });
+      links.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+      });
+
+      // Case-study dialogs
+      document.querySelectorAll("[data-case]").forEach(function (btn) {
+        var dlg = document.getElementById(btn.getAttribute("data-case"));
+        if (!dlg || typeof dlg.showModal !== "function") return;
+        btn.addEventListener("click", function () { dlg.showModal(); dlg.scrollTop = 0; });
+      });
+      document.querySelectorAll("dialog.case").forEach(function (dlg) {
+        dlg.querySelector(".case-close").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      });
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Scroll-in reveal
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+      }
+
+      // Active nav link
+      var navAnchors = links.querySelectorAll('a[href^="#"]');
+      var map = {};
+      navAnchors.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var a = map[entry.target.id];
+            if (!a) return;
+            if (entry.isIntersecting) {
+              navAnchors.forEach(function (x) { x.classList.remove("active"); x.removeAttribute("aria-current"); });
+              a.classList.add("active");
+              a.setAttribute("aria-current", "true");
+            }
+          });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        Object.keys(map).forEach(function (id) {
+          var s = document.getElementById(id);
+          if (s) spy.observe(s);
+        });
+      }
+    })();
+  </script>
+  <!-- Three.js hero scene: loaded after the page so it never blocks first paint -->
+  <script type="module">
+    const canvas = document.getElementById("hero-canvas");
+    const hero = document.getElementById("top");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function supportsWebGL() {
+      try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }
+      catch (e) { return false; }
+    }
+
+    async function start() {
+      if (!canvas || !supportsWebGL()) return;
+      let THREE;
+      try { THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"); }
+      catch (e) { return; } // offline / blocked: CSS glow fallback stays
+
+      const root = document.documentElement;
+      const small = () => hero.clientWidth < 760;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      renderer.setPixelRatio(dpr);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+      camera.position.set(0, 1.4, 8);
+      const lookAt = new THREE.Vector3(0, -0.4, -4);
+
+      // ---- Wave particle field ----
+      const cols = small() ? 70 : 140, rows = small() ? 44 : 72;
+      const pos = new Float32Array(cols * rows * 3), rand = new Float32Array(cols * rows);
+      for (let i = 0, k = 0; i < rows; i++) for (let j = 0; j < cols; j++, k++) {
+        pos[k * 3] = (j / (cols - 1) - 0.5) * 44;
+        pos[k * 3 + 1] = 0;
+        pos[k * 3 + 2] = -32 + (i / (rows - 1)) * 38;
+        rand[k] = Math.random();
+      }
+      const fieldGeo = new THREE.BufferGeometry();
+      fieldGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      fieldGeo.setAttribute("aRand", new THREE.BufferAttribute(rand, 1));
+      const uniforms = {
+        uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(0, -6) },
+        uSize: { value: 3.4 * dpr }, uOpacity: { value: 1 },
+        uColorA: { value: new THREE.Color() }, uColorB: { value: new THREE.Color() },
+      };
+      const fieldMat = new THREE.ShaderMaterial({
+        uniforms, transparent: true, depthWrite: false,
+        vertexShader: `
+          uniform float uTime; uniform vec2 uMouse; uniform float uSize;
+          uniform vec3 uColorA; uniform vec3 uColorB;
+          attribute float aRand;
+          varying vec3 vColor; varying float vAlpha;
+          void main() {
+            vec3 p = position;
+            float w = sin(p.x * 0.32 + uTime * 0.6) * 0.45
+                    + sin(p.z * 0.45 + uTime * 0.45) * 0.35
+                    + sin((p.x + p.z) * 0.18 + uTime * 0.3) * 0.4;
+            float d = distance(p.xz, uMouse);
+            w += 0.9 * exp(-d * d * 0.06);
+            p.y += w;
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = uSize * (0.55 + aRand * 0.7) * (13.0 / -mv.z);
+            float t = clamp(p.x / 44.0 + 0.5, 0.0, 1.0);
+            vColor = mix(uColorA, uColorB, t);
+            vAlpha = smoothstep(-38.0, -8.0, mv.z) * (0.5 + 0.5 * smoothstep(-0.8, 1.2, w));
+          }`,
+        fragmentShader: `
+          uniform float uOpacity;
+          varying vec3 vColor; varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - 0.5);
+            if (d > 0.5) discard;
+            gl_FragColor = vec4(vColor, smoothstep(0.5, 0.0, d) * vAlpha * uOpacity);
+          }`,
+      });
+      const field = new THREE.Points(fieldGeo, fieldMat);
+      field.position.y = -2.0;
+      scene.add(field);
+
+      // ---- Floating wireframe shape ----
+      const shape = new THREE.Group();
+      const outerGeo = new THREE.IcosahedronGeometry(1.5, 1);
+      const lineMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 });
+      shape.add(new THREE.LineSegments(new THREE.EdgesGeometry(outerGeo), lineMat));
+      const dotMat = new THREE.PointsMaterial({ size: 0.07, transparent: true, opacity: 0.95 });
+      shape.add(new THREE.Points(outerGeo, dotMat));
+      const innerMat = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.35 });
+      const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85, 0), innerMat);
+      shape.add(inner);
+      scene.add(shape);
+
+      function applyTheme() {
+        const dark = root.getAttribute("data-theme") !== "light";
+        uniforms.uColorA.value.set(dark ? "#8b5cf6" : "#6d28d9");
+        uniforms.uColorB.value.set(dark ? "#22d3ee" : "#0891b2");
+        uniforms.uOpacity.value = dark ? 1 : 0.85;
+        fieldMat.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
+        fieldMat.needsUpdate = true;
+        lineMat.opacity = small() ? 0.35 : 0.55;
+        lineMat.color.set(dark ? "#a78bfa" : "#7c3aed");
+        dotMat.color.set(dark ? "#67e8f9" : "#0e7490");
+        innerMat.color.set(dark ? "#22d3ee" : "#0891b2");
+      }
+      applyTheme();
+
+      function layout() {
+        const w = hero.clientWidth, h = hero.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        applyTheme();
+        if (small()) { shape.position.set(2.0, 3.6, -2); shape.scale.setScalar(0.6); }
+        else { shape.position.set(3.6, 0.9, 0); shape.scale.setScalar(1); }
+      }
+      layout();
+
+      // ---- Interaction & loop ----
+      const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+      window.addEventListener("pointermove", (e) => {
+        mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      }, { passive: true });
+
+      const clock = new THREE.Clock();
+      let visible = true, running = false;
+
+      function frame() {
+        const t = clock.getElapsedTime();
+        mouse.x += (mouse.tx - mouse.x) * 0.05;
+        mouse.y += (mouse.ty - mouse.y) * 0.05;
+        uniforms.uTime.value = t;
+        uniforms.uMouse.value.set(mouse.x * 16, -6 + mouse.y * 6);
+        shape.rotation.x = t * 0.12 + mouse.y * 0.3;
+        shape.rotation.y = t * 0.18 + mouse.x * 0.4;
+        inner.rotation.x = -t * 0.3; inner.rotation.y = -t * 0.22;
+        shape.position.y += Math.sin(t * 0.8) * 0.0015;
+        camera.position.x = mouse.x * 0.5;
+        camera.position.y = 1.4 - mouse.y * 0.25;
+        camera.lookAt(lookAt);
+        renderer.render(scene, camera);
+      }
+      function loop() {
+        if (!visible || document.hidden) { running = false; return; }
+        frame();
+        requestAnimationFrame(loop);
+      }
+      function kick() {
+        if (reduceMotion) { frame(); return; }
+        if (!running && visible && !document.hidden) { running = true; clock.start(); requestAnimationFrame(loop); }
+      }
+
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(hero);
+      document.addEventListener("visibilitychange", kick);
+      new ResizeObserver(() => { layout(); if (reduceMotion || !running) frame(); }).observe(hero);
+      new MutationObserver(() => { applyTheme(); if (reduceMotion || !running) frame(); })
+        .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+      frame();
+      canvas.classList.add("ready");
+      kick();
+    }
+
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  </script>
+</body>
+</html>
