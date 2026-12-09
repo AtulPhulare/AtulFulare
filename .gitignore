@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Screenshots kept locally only: they show other users' personal details
+images/lunara/hold-*
