@@ -16,7 +16,7 @@ images/               Project screenshots and college logos
 
 ## Adding your files
 
-- **Resume:** put `resume.pdf` next to `index.html`.
+- **Resume:** `Atul_Fulare_Flutter_Developer_Resume.pdf` next to `index.html`. It's linked from the nav "Resume" button (opens in a new tab) and the hero "Download Resume" button. If you rename it, update both links in `index.html`.
 - **Screenshots:** each project shows up to two phone screenshots from `images/`. If one is missing, the other is shown on its own; if both are missing, the card shows a designed phone mockup.
 
   | Project | Screenshot 1 | Screenshot 2 |
