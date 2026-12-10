@@ -46,7 +46,7 @@
 
   <header class="nav">
     <div class="container">
-      <a class="brand" href="#top" aria-label="Atul Fulare, back to top">Atul Fulare<span>.</span></a>
+      <a class="brand" href="#top" aria-label="Atul Fulare, back to top">Atul Fulare<span></span></a>
       <nav aria-label="Primary">
         <ul class="nav-links" id="nav-links">
           <li><a href="#about">About</a></li>
@@ -335,6 +335,7 @@
           </article>
 
           <!-- 7. EternizeMe -->
+          <!-- HIDDEN: EternizeMe card (uncomment to show again)
           <article class="project reveal">
             <div class="project-media">
               <div class="shots"><img src="images/eternizeme.png" alt="EternizeMe app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/eternizeme-2.png" alt="EternizeMe app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
@@ -354,6 +355,7 @@
 
             </div>
           </article>
+          HIDDEN: EternizeMe card end -->
         </div>
 
         <!-- ---------- Personal projects ---------- -->
@@ -405,22 +407,23 @@
             </div>
           </article>
 
-          <!-- 10. pdfCraft (personal project) -->
+          <!-- 10. PDFCraft (personal project) -->
           <article class="project reveal">
             <div class="project-media">
-              <div class="shots"><img src="images/pdfcraft/1.jpg" alt="pdfCraft app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/pdfcraft/2.jpg" alt="pdfCraft app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
-              <div class="phone-mock" style="--h:5" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">P</span><span class="pm-name">pdfCraft</span><span class="pm-sub">Scan &amp; convert PDFs</span><span class="pm-row"><i></i>Scan to PDF</span><span class="pm-row"><i></i>Merge &amp; split</span><span class="pm-row"><i></i>PDF to images</span><span class="pm-stat">Almost ready</span></div>
+              <div class="shots"><img src="images/pdfcraft/1.jpg" alt="PDFCraft app, screenshot 1" loading="lazy" width="300" height="650" onerror="shotFail(this)" /><img src="images/pdfcraft/2.jpg" alt="PDFCraft app, screenshot 2" loading="lazy" width="300" height="650" onerror="shotFail(this)" /></div>
+              <div class="phone-mock" style="--h:5" aria-hidden="true"><span class="pm-notch"></span><span class="pm-icon">P</span><span class="pm-name">PDFCraft</span><span class="pm-sub">Scan &amp; PDF toolkit</span><span class="pm-row"><i></i>Scan to PDF</span><span class="pm-row"><i></i>Merge &amp; split</span><span class="pm-row"><i></i>PDF to images</span><span class="pm-stat">Almost ready</span></div>
             </div>
             <div class="project-body">
-              <div class="project-top"><h3>pdfCraft — PDF Scanning &amp; Conversion App</h3><span class="badges"><span class="badge">Personal project</span></span></div>
-              <p class="project-desc">Scan, convert, merge, split, preview and share PDFs entirely on your device.</p>
+              <div class="project-top"><h3>PDFCraft — Document Scanner &amp; PDF Toolkit</h3><span class="badges"><span class="badge">Personal project</span></span></div>
+              <p class="project-desc">A pocket document scanner and PDF toolkit for Android and iOS: scan or import pages, edit and arrange them, and export clean, compressed PDFs in a few taps.</p>
               <p class="project-status is-dev"><span class="dot" aria-hidden="true"></span>Final touches · launching soon on Google Play &amp; the App Store</p>
               <ul class="points">
-                <li>Camera capture with an A4 guide frame, plus crop, rotate and reorder before creating a PDF.</li>
-                <li>Images to A4 PDFs, PDFs to PNG images, and merging and splitting documents.</li>
-                <li>All processing happens locally on the device, with heavy work moved off the UI thread.</li>
+                <li>Scan several pages in one camera session or import them from the gallery, then crop, rotate, delete and drag-and-drop pages into order before creating the PDF.</li>
+                <li>A full PDF toolkit in one app: Gallery to PDF, PDF to Images with DPI-based rendering, merging several PDFs, and splitting a PDF into separate pages.</li>
+                <li>A document library that keeps saved files across sessions, with built-in preview, download and share.</li>
+                <li>Migrated the app from GetX to Riverpod, and moved image compression to background isolates so the UI stays smooth while large PDFs are built.</li>
               </ul>
-              <ul class="tags" aria-label="Technologies"><li class="tag">Flutter</li><li class="tag">GetX</li><li class="tag">Syncfusion PDF</li><li class="tag">Camera</li><li class="tag">Isolates</li></ul>
+              <ul class="tags" aria-label="Technologies"><li class="tag">Flutter</li><li class="tag">Riverpod</li><li class="tag">Syncfusion PDF</li><li class="tag">Camera</li><li class="tag">Isolates</li></ul>
               <button class="btn btn-outline btn-case" type="button" data-case="case-pdfcraft" aria-haspopup="dialog">Read case study <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
               <p class="repo-note"><svg aria-hidden="true"><use href="#i-github"/></svg>Private repository</p>
             </div>
@@ -570,6 +573,7 @@
           </div>
         </div>
       </dialog>
+      <!-- HIDDEN: EternizeMe case study (uncomment to show again)
       <dialog class="case" id="case-eternizeme" aria-labelledby="case-eternizeme-title">
         <div class="case-head">
           <div>
@@ -588,6 +592,7 @@
 
         </div>
       </dialog>
+      HIDDEN: EternizeMe case study end -->
       <dialog class="case" id="case-muscles-up" aria-labelledby="case-muscles-up-title">
         <div class="case-head">
           <div>
@@ -612,19 +617,21 @@
         <div class="case-head">
           <div>
             <span class="eyebrow">Case study</span>
-            <h3 class="case-title" id="case-pdfcraft-title">pdfCraft — PDF Scanning &amp; Conversion App</h3>
-            <p class="case-tagline">Scan, convert, merge, split, preview and share PDFs entirely on your device.</p>
+            <h3 class="case-title" id="case-pdfcraft-title">PDFCraft — Document Scanner &amp; PDF Toolkit</h3>
+            <p class="case-tagline">Turn your phone into a pocket document scanner and PDF toolkit.</p>
             <div class="case-meta"><p class="project-status is-dev"><span class="dot" aria-hidden="true"></span>Final touches · launching soon on Google Play &amp; the App Store</p><span class="badge">Personal project</span></div>
           </div>
           <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="case-body">
-          <h4>Overview</h4><p>pdfCraft helps people digitise documents and manage PDFs on mobile or desktop. It captures or imports images, lets you edit and reorder pages, creates PDFs, converts PDFs into images, merges files and splits documents. Everything is processed locally, with no external service.</p>
-          <div class="case-gallery-wrap" hidden><h4>Screenshots</h4><div class="case-gallery" data-gallery="images/pdfcraft" data-name="pdfCraft" tabindex="0" aria-label="pdfCraft screenshots"></div></div>
-          <h4>My role</h4><p>Solo personal project: I designed and built the whole app.</p>
-          <h4>Key features</h4><ul class="points"><li>Document capture with camera switching, flash and an A4 guide frame; the photo is cropped to exactly what was inside the frame</li><li>Import, preview, crop, rotate, reorder and remove images before creating a PDF</li><li>Images converted into A4 PDFs, with image compression in the background</li><li>PDFs converted into PNG images and shared through the system share sheet</li><li>Merge several PDFs, or split a multi-page PDF into separate documents</li><li>Search, preview, download, share and delete saved documents</li><li>Light and dark themes, with the choice remembered</li></ul>
-          <h4>Technical highlights</h4><ul class="points"><li>GetX reactive controllers for scan sessions and the document library, with services registered at startup</li><li>Image decoding, compression, cropping (with EXIF orientation) and PDF encoding run in isolates or background compute, keeping the UI smooth</li><li>The on-screen A4 guide is mapped into captured-image coordinates so the crop matches what the user saw</li><li>Merging and splitting with Syncfusion PDF, keeping each page's original size; PDF pages rendered to PNG with the Printing package</li><li>An in-memory document cache backed by defensive JSON storage: missing files are pruned and one corrupt entry can't wipe the whole library</li><li>Fallback camera resolution presets, and the platform's own decoders for HEIC, HEIF and very large images</li><li>System Save As dialogs and share-sheet integration on mobile and desktop</li></ul>
-          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">GetX</li><li class="tag">Camera</li><li class="tag">Image Picker</li><li class="tag">pdf</li><li class="tag">Syncfusion PDF</li><li class="tag">Syncfusion PDF Viewer</li><li class="tag">Printing</li><li class="tag">image</li><li class="tag">File Picker</li><li class="tag">Path Provider</li><li class="tag">Permission Handler</li><li class="tag">Share Plus</li><li class="tag">SharedPreferences</li></ul>
+          <h4>Overview</h4><p>PDFCraft is a cross-platform Flutter app for Android and iOS that turns your phone into a pocket document scanner and PDF toolkit. Instead of juggling separate apps to scan a receipt, combine a few files or pull pages out of a PDF, everything lives in one place.</p><p>You capture pages with the camera or import them from the gallery, crop, rotate and arrange them, and export a clean, compressed PDF in a few taps. The same app merges PDFs, splits them into single pages and converts them back into images. Every step runs locally on the device, so documents never leave the phone and no internet connection or external service is needed.</p>
+          <div class="case-gallery-wrap" hidden><h4>Screenshots</h4><div class="case-gallery" data-gallery="images/pdfcraft" data-name="PDFCraft" tabindex="0" aria-label="PDFCraft screenshots"></div></div>
+          <h4>My role</h4><p>Solo personal project: I planned, designed and built the whole app, from the camera and editing flow to the PDF pipeline, document storage and the visual design system. I also led its migration from GetX to Riverpod once the app outgrew its original structure.</p>
+          <h4>Key features</h4><ul class="points"><li><strong>Camera scanning:</strong> a built-in camera with camera switching, flash and an A4 guide frame captures several pages in one scan session, and each photo is cropped to exactly what was inside the frame</li><li><strong>Gallery import:</strong> bring in existing photos and mix them with scanned pages in the same document</li><li><strong>Image editing:</strong> preview, crop, rotate and delete pages before generating the PDF</li><li><strong>Page reordering:</strong> a dedicated drag-and-drop screen to put pages in the right order</li><li><strong>PDF generation:</strong> images are compressed on a background isolate, so the UI stays responsive even while large, many-page documents are built</li><li><strong>PDF tools:</strong> Gallery to PDF, PDF to Images with DPI-based rendering for the quality you need, merging multiple PDFs into one, and splitting a PDF into separate pages</li><li><strong>Document library:</strong> saved documents persist across sessions and can be searched, previewed in the built-in PDF viewer, downloaded, shared or deleted</li><li><strong>Theming:</strong> a custom design system with light and dark themes, and the chosen theme is remembered</li></ul>
+          <h4>Architecture</h4><p>The code follows a layered structure, with separate folders for screens, providers, services, models and theme. Screens only render state and forward user actions; providers hold the state; services do the actual work, such as talking to the camera, encoding PDFs or reading and writing files. This keeps the UI thin and makes each part easy to test and change on its own.</p>
+          <h4>Technical highlights</h4><ul class="points"><li><strong>GetX to Riverpod migration:</strong> I moved the whole app to Riverpod for cleaner dependency injection, providers that can be tested in isolation, and predictable state for the camera, scan session, document library and theme</li><li><strong>Off-main-thread processing:</strong> image decoding, compression, cropping (with EXIF orientation) and PDF encoding run in compute() isolates, with a fallback to the platform's native decoders for formats like HEIC and HEIF and for very large images</li><li><strong>What you see is what you get:</strong> the on-screen A4 guide is mapped into the captured image's coordinates, so the crop matches exactly what the user framed</li><li><strong>PDF pipeline:</strong> PDFs are created with the pdf package, merged and split with Syncfusion PDF while keeping each page's original size, viewed with Syncfusion PDF Viewer, and rendered to images at a chosen DPI with Printing</li><li><strong>Reliable storage:</strong> the document library is backed by defensive JSON storage in SharedPreferences, so missing files are pruned and one corrupt entry can't wipe the whole library</li><li><strong>Device integration:</strong> camera, image_picker, file_picker, permission_handler and share_plus handle capture, imports, runtime permissions and the system share sheet</li></ul>
+          <h4>Challenges &amp; what I learned</h4><ul class="points"><li>Building big PDFs on the main thread froze the app, so I moved the heavy image work into isolates; the UI now stays smooth no matter how many pages are processed</li><li>As features grew, GetX made dependencies and state harder to follow; switching to Riverpod made data flow explicit and the code easier to reason about and test</li><li>Phone cameras produce photos in many formats, sizes and orientations; normalising them (EXIF rotation, native decoding fallbacks) made every page come out the right way up</li></ul>
+          <h4>Tech stack</h4><ul class="tags" aria-label="Tech stack"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">Riverpod</li><li class="tag">Camera</li><li class="tag">Image Picker</li><li class="tag">pdf</li><li class="tag">Syncfusion PDF</li><li class="tag">Syncfusion PDF Viewer</li><li class="tag">Printing</li><li class="tag">image</li><li class="tag">File Picker</li><li class="tag">Path Provider</li><li class="tag">Permission Handler</li><li class="tag">Share Plus</li><li class="tag">SharedPreferences</li></ul>
           <p class="repo-note"><svg aria-hidden="true"><use href="#i-github"/></svg>Private repository</p>
         </div>
       </dialog>

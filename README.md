@@ -33,7 +33,7 @@ images/               Project screenshots and college logos
   | Fan–Celebrity Video Calling (card only) | `images/video-calling/` |
   | Lunara (card only) | `images/lunara/` |
   | Muscles Up | `images/muscles-up/` |
-  | pdfCraft | `images/pdfcraft/` |
+  | PDFCraft | `images/pdfcraft/` |
   | TrueDo | `images/truedo/` |
   | Around Us | `images/around-us/` |
 
